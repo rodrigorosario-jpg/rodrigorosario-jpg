@@ -1,7 +1,7 @@
-<h1 align="center">Olá, eu sou o Rodrigo Rosario</h1>
+<h1 align="center">Rodrigo Rosario</h1>
 
 <p align="center">
-  <strong>Engenharia de dados e de software · Automação de processos · Integração entre sistemas</strong>
+  <strong>Engenheiro de software e dados · Arquitetura de sistemas financeiros · Automação e integrações</strong>
 </p>
 
 <p align="center">
@@ -12,139 +12,131 @@
 
 ---
 
-## Sobre mim
+## Sobre
 
-Trabalho na construção de soluções de dados e software para uma fintech de crédito, onde transformo processos manuais de cobrança, contratos e conciliação em fluxos automatizados, integrados e observáveis.
+Projeto, construo e opero sistemas que sustentam a operação financeira de uma fintech de crédito B2B: crédito, cobrança, protesto, postergação de pagamento e gestão de contratos.
 
-No dia a dia, eu:
+Fui responsável pela **arquitetura e pelo desenvolvimento de ponta a ponta de dois portais internos**, da modelagem de dados e das decisões de infraestrutura até as integrações externas, a observabilidade e a operação em produção. Meu trabalho fica na fronteira entre engenharia de software e engenharia de dados: os portais leem o data warehouse diretamente, e os modelos de dados que alimentam essas leituras também são meus.
 
-- **modelo e entrego dados** em camadas (silver e gold) com dbt sobre Amazon Redshift, inclusive exports recorrentes para parceiros externos;
-- **construo backends serverless** com Supabase (Edge Functions em Deno, PostgreSQL, RLS) e interfaces em TypeScript, React e Next.js;
-- **integro sistemas** por APIs REST e SOAP, webhooks assinados com HMAC, filas de mensagens de WhatsApp e alertas no Slack;
-- **automatizo rotinas** que antes dependiam de pessoas: agendadores, conferências diárias, reprocessamento de itens parados e idempotência;
-- **uso IA no fluxo de engenharia**, com skills de desenvolvimento, revisão de código e testes que ajudei a documentar e adotar no time.
+**Como eu trabalho**
 
-**Objetivo:** seguir crescendo em engenharia de dados e de software, em times que tratem dados como produto e valorizem automação, qualidade e decisões bem documentadas.
-
----
-
-## Em números (set a dez/2026)
-
-| Entregas integradas | Processos automatizados | Integrações externas | Repositórios |
-| :---: | :---: | :---: | :---: |
-| **85** | **12** | **10** | **4** |
-
-<sub>Levantamento feito a partir do histórico Git dos projetos profissionais, que são privados. O impacto no negócio ainda não tem métrica e não está incluído aqui.</sub>
+- Decisões de arquitetura documentadas, com o motivo, o rollback e o custo de cada escolha escritos ao lado do código.
+- Automação com segurança de operação: idempotência, travas, reprocessamento, falha explícita e alertas em vez de erro silencioso.
+- Testes como parte da entrega, inclusive testes de mutação onde a regra de negócio é crítica.
+- Dados sensíveis protegidos por padrão: RLS, menor privilégio, segredos fora do código e relatórios só com números agregados.
 
 ---
 
-## Stack
+## Arquitetura e projetos
 
-Somente tecnologias com uso comprovado em código.
+### Portal financeiro de crédito e cobrança
 
-**Dados**
+> Código privado da empresa · arquitetura e desenvolvimento próprios
 
-![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square)
-![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
-![Amazon Redshift](https://img.shields.io/badge/Amazon%20Redshift-8C4FFF?style=flat-square&logo=amazonredshift&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+Plataforma interna que concentra a visão de crédito do cliente e automatiza o ciclo de cobrança: consulta consolidada por grupo empresarial, protesto em cartório, régua de mensagens, postergação de pagamento e indicadores de cobrança.
 
-**Backend e aplicações**
+**Arquitetura**
 
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
-![Deno](https://img.shields.io/badge/Deno-000000?style=flat-square&logo=deno&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
-![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)
+```text
+React SPA (Vite, TanStack Query)
+        │  HTTPS + JWT
+        ▼
+Supabase: Auth · PostgreSQL com RLS · Storage
+        │
+        ├── 42 Edge Functions (Deno), agendadas ou acionadas por webhook
+        │      ├── protesto: geração de remessa, envio, leitura de retorno, conciliação, watchdog
+        │      ├── cobrança: régua de WhatsApp, rodada complementar, medição por modelo
+        │      ├── postergação: oferta automática e conferência de pagamento
+        │      └── observabilidade: resumo diário e alertas no Slack
+        │
+        ├── Data warehouse (Redshift) lido direto, com usuário de serviço, TLS e timeout
+        └── Integrações: central de protesto (SOAP e REST), plataforma de cobrança,
+            WhatsApp via n8n, webhooks assinados com HMAC
+```
 
-**Integração e automação**
+**Decisões que tomei**
 
-![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
-![Slack](https://img.shields.io/badge/Slack%20webhooks-4A154B?style=flat-square&logo=slack&logoColor=white)
-![WhatsApp](https://img.shields.io/badge/WhatsApp-25D366?style=flat-square&logo=whatsapp&logoColor=white)
-![REST e SOAP](https://img.shields.io/badge/APIs-REST%20%C2%B7%20SOAP-555555?style=flat-square)
+- **Backend serverless orientado a eventos.** Cada processo é uma função pequena com responsabilidade única, agendada ou acionada por webhook, o que deixa cada rotina implantável, testável e reversível de forma isolada.
+- **Leitura direta do warehouse no lugar de uma ferramenta de BI intermediária.** Uma camada de acesso única, com usuário de serviço próprio (RBAC), TLS verificado e `statement_timeout`. Quando o warehouse falha, a função falha de forma visível, sem cair em uma fonte alternativa silenciosa.
+- **Fuso horário como trava, não como sugestão.** Consultas que dependem da data recusam rodar sem fuso definido, porque um dia de diferença muda quais títulos vão a cartório.
+- **Eventos assinados e idempotentes.** O produtor e o receptor de eventos de protesto usam assinatura HMAC, e as rotinas de reprocessamento são seguras para rodar mais de uma vez.
+- **Schema versionado.** 49 migrations SQL, tipos gerados e regras de acesso aplicadas no banco por RLS.
 
-**Qualidade e entrega**
+**Escala do código:** cerca de 53 mil linhas nas Edge Functions, cerca de 500 arquivos no front-end e mais de 100 arquivos de teste (Vitest e testes em Deno).
 
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?style=flat-square&logo=githubactions&logoColor=white)
-![pytest](https://img.shields.io/badge/pytest-0A9EDC?style=flat-square&logo=pytest&logoColor=white)
-![JSON Schema](https://img.shields.io/badge/JSON%20Schema-000000?style=flat-square&logo=json&logoColor=white)
+`TypeScript` `React` `Supabase` `Deno` `PostgreSQL` `Redshift` `n8n` `Vitest`
 
----
+### Portal de gestão de contratos (CLM)
 
-## Projetos em destaque
+> Código privado da empresa · arquitetura e desenvolvimento próprios
 
-### Plano de formação em engenharia, com motor de validação
+Portal que substituiu uma ferramenta comercial de assinatura: envia contratos para assinatura eletrônica, acompanha o status e recebe contratos vindos do CRM e de automações de documentos.
 
-> Repositório público · [rodrigorosario-jpg/plano-de-formacao-engenharia](https://github.com/rodrigorosario-jpg/plano-de-formacao-engenharia)
+**Arquitetura**
 
-**Problema.** Planos de estudo longos se perdem: ninguém confere pré-requisitos, revisa o que já foi visto ou mede se o conhecimento ficou.
+- **Next.js (App Router) com Server Actions e Route Handlers**, Drizzle ORM e PostgreSQL em schema próprio, publicado na Vercel.
+- **Sem login próprio.** O app só verifica a sessão emitida pela plataforma interna (cookie assinado em Ed25519) e aplica dois níveis de autorização: no proxy de toda requisição e em cada página e ação.
+- **O portal não armazena contratos.** O PDF vai do navegador direto para o provedor de assinatura. O portal guarda só metadados, signatários, status e trilha de auditoria, o que reduz a superfície de dados sensíveis.
+- **Fila de webhooks com trava e reprocessamento**, verificação de assinatura dos eventos e um cron a cada 5 minutos que recupera envios parados, com idempotência.
+- **Controle de acesso por pasta**, com grupos, permissões efetivas e pedidos de acesso.
+- **Qualidade:** 158 arquivos de teste com Vitest e Testing Library, testes de mutação com Stryker e lint com Biome.
 
-**Abordagem.** Um currículo de cerca de 9 anos (28 módulos de nivelamento e 58 disciplinas) tratado como código. O Git é a fonte de verdade, os dados ficam em Markdown e YAML validados por JSON Schema versionado, e as decisões de arquitetura estão registradas em ADRs.
+`Next.js` `React` `TypeScript` `Drizzle ORM` `PostgreSQL` `Vercel` `Vitest` `Stryker`
 
-**Minha contribuição.** Autoria completa: modelagem dos dados, scripts em Python que validam pré-requisitos e portões, geram o progresso e o mapa de deficiências e agendam revisões, mais a suíte de testes e a pipeline de CI.
+### Modelos de dados de cobrança
 
-**Destaques**
-- 16 scripts em Python e 233 testes com pytest, rodando no GitHub Actions a cada push;
-- workflow com permissões mínimas e actions fixadas por commit;
-- espelho público separado do repositório de estudo, publicado por PR.
+> Código privado da empresa
 
-`Python` `pytest` `JSON Schema` `YAML` `GitHub Actions`
-
-### Automação de cobrança e protesto em uma fintech
-
-> Código privado da empresa · sem link público
-
-**Problema.** Envio de títulos a protesto, mensagens de cobrança e conferência de pagamentos dependiam de etapas manuais.
-
-**Abordagem.** Edge Functions agendadas e acionadas por webhook, com eventos assinados por HMAC, integração com a central de protesto em cartório e com a plataforma de cobrança, e um resumo diário no Slack só com números agregados.
-
-**Minha contribuição.** Desenho e implementação de ponta a ponta: geração e envio de remessas, receptor de eventos do cartório, varredura diária de retorno, agendador de mensagens de WhatsApp com rodada complementar e medição por modelo de mensagem.
-
-`Supabase` `Deno` `PostgreSQL` `TypeScript` `n8n` `Slack`
-
-### Produto de postergação de pagamento
-
-> Código privado da empresa · sem link público
-
-**Problema.** Clientes com dificuldade de pagar no vencimento precisavam de uma alternativa à inadimplência, sem esforço manual do time.
-
-**Abordagem.** Oferta automática de postergação enviada por WhatsApp, com liga e horário configuráveis na tela, e uma rotina agendada que confere o pagamento de cada postergação.
-
-**Minha contribuição.** A entrega de maior complexidade do período, do fluxo de oferta à conferência automática.
-
-`Supabase` `TypeScript` `React` `n8n` `WhatsApp`
-
-### Modelos de dados de cobrança e exports para parceiros
-
-> Código privado da empresa · sem link público
-
-**Problema.** Uma assessoria de cobrança externa precisava receber a carteira em atraso e os pagamentos com frequência e regras consistentes.
-
-**Abordagem.** Modelos dbt em camadas silver e gold sobre Redshift, com exports de carteira (parcelas com mais de 30 dias de atraso) e de pagamentos, em cadência horária.
-
-**Minha contribuição.** Modelagem, regras de atribuição entre operadoras e correções de particionamento que evitavam atraso inflado.
+Modelos dbt em camadas sobre Redshift que alimentam os portais e os parceiros externos: eventos de cobrança, acordos e promessas de pagamento, regras de atribuição entre operadoras de cobrança e exports recorrentes da carteira em atraso e dos pagamentos, em cadência horária.
 
 `dbt` `SQL` `Amazon Redshift`
 
 ---
 
-## Estatísticas do GitHub
+## Em números (set a dez/2026)
 
-<p align="center">
-  <img height="165" alt="Estatísticas do GitHub" src="https://github-readme-stats.vercel.app/api?username=rodrigorosario-jpg&show_icons=true&hide_border=true&theme=transparent&locale=pt-br" />
-  <img height="165" alt="Linguagens mais usadas" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rodrigorosario-jpg&layout=compact&hide_border=true&theme=transparent&locale=pt-br" />
-</p>
+| Entregas em produção | Processos automatizados | Integrações externas | Sistemas |
+| :---: | :---: | :---: | :---: |
+| **85** | **12** | **10** | **4** |
 
-<sub>Os cartões contam só os repositórios públicos deste perfil. O trabalho profissional fica em repositórios privados da empresa e não aparece aqui.</sub>
+<sub>Levantamento a partir do histórico Git dos projetos, que são privados. Os números de impacto no negócio ainda não foram medidos e não estão incluídos.</sub>
 
 ---
 
-## Vamos conversar
+## Stack
 
-Tenho interesse em projetos de engenharia de dados, automação e integração entre sistemas, e em trocar ideias sobre uso de IA no fluxo de engenharia. O melhor caminho é pelo [LinkedIn](https://www.linkedin.com/in/SEU-USUARIO) ou pelo e-mail `SEU-EMAIL@exemplo.com`.
+**Software**
 
-Obrigado pela visita.
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![Deno](https://img.shields.io/badge/Deno-000000?style=flat-square&logo=deno&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+**Dados**
+
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Amazon Redshift](https://img.shields.io/badge/Amazon%20Redshift-8C4FFF?style=flat-square&logo=amazonredshift&logoColor=white)
+![dbt](https://img.shields.io/badge/dbt-FF694B?style=flat-square&logo=dbt&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=flat-square)
+![Drizzle ORM](https://img.shields.io/badge/Drizzle%20ORM-C5F74F?style=flat-square&logo=drizzle&logoColor=black)
+
+**Plataforma e integração**
+
+![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-EA4B71?style=flat-square&logo=n8n&logoColor=white)
+![APIs](https://img.shields.io/badge/APIs-REST%20%C2%B7%20SOAP%20%C2%B7%20Webhooks-555555?style=flat-square)
+
+**Qualidade**
+
+![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+![Stryker](https://img.shields.io/badge/Stryker-mutation%20testing-E74C3C?style=flat-square)
+![Biome](https://img.shields.io/badge/Biome-60A5FA?style=flat-square&logo=biome&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)
+
+---
+
+## Contato
+
+Tenho interesse em desafios de arquitetura de sistemas, engenharia de dados e automação de operações financeiras. O melhor caminho é pelo [LinkedIn](https://www.linkedin.com/in/SEU-USUARIO) ou pelo e-mail `SEU-EMAIL@exemplo.com`.
